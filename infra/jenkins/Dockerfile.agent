@@ -1,5 +1,5 @@
 # Build agent: no Docker socket, read-only source mount, checksum-verified tools.
-FROM jenkins/ssh-agent:latest-jdk21@sha256:78ade73b7e8ff8b5b84a016f6a1afc9f98362908bf2f43643a42c599a8f3bd1c
+FROM jenkins/ssh-agent:latest-jdk21@sha256:ce3547ce41f6b4913b604fb0afec0212333524cc5c31c26daca7816f3858058a
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Package versions follow the pinned base image digest; Dependabot bumps the digest.
 # hadolint ignore=DL3008,DL3009
