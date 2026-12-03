@@ -38,7 +38,7 @@ jobs:
               --config p/secrets --metrics=off --sarif --output semgrep.sarif --error --severity ERROR
       - name: Upload SARIF to code scanning
         if: always() && env.TRUSTED == 'true'
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           sarif_file: semgrep.sarif
           category: semgrep
@@ -102,7 +102,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
           deny-licenses: GPL-3.0-only, AGPL-3.0-only
@@ -168,7 +168,7 @@ jobs:
           python -m pytest --cov=. --cov-report=xml:coverage.xml
       - name: SonarCloud scan with quality gate wait
         if: steps.cfg.outputs.enabled == 'true'
-        uses: SonarSource/sonarqube-scan-action@e805d875275f728fac1885b413934be6d7c63f65 # v8.4.1
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
